@@ -28,6 +28,17 @@ add_compile_options(
     -Wdouble-promotion
 )
 
+# ─── Dependencies ─────────────────────────────────────────────────────────────
+include(FetchContent)
+
+FetchContent_Declare(
+    glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG        1.0.1
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(glm)
+
 # ─── Source Files ─────────────────────────────────────────────────────────────
 set(ENGINE_SOURCES
     src/core/Engine.cpp
@@ -38,6 +49,9 @@ add_executable(CASTEngine
     src/main.cpp
     ${ENGINE_SOURCES}
 )
+
+# ─── Link Libraries ───────────────────────────────────────────────────────────
+target_link_libraries(CASTEngine PRIVATE glm::glm)
 
 # ─── Include Paths ────────────────────────────────────────────────────────────
 target_include_directories(CASTEngine PRIVATE
