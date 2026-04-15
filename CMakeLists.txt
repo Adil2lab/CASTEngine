@@ -34,27 +34,58 @@ include(FetchContent)
 FetchContent_Declare(
     glm
     GIT_REPOSITORY https://github.com/g-truc/glm.git
-    GIT_TAG        1.0.1
-    GIT_SHALLOW    TRUE
+    GIT_TAG        0.9.9.8
 )
 FetchContent_MakeAvailable(glm)
 
-# ─── Source Files ─────────────────────────────────────────────────────────────
-set(ENGINE_SOURCES
+# ─── Modules ──────────────────────────────────────────────────────────────────
+
+# Core Module
+add_library(Core STATIC
     src/core/Engine.cpp
 )
-
-# ─── Executable ───────────────────────────────────────────────────────────────
-add_executable(CASTEngine
-    src/main.cpp
-    ${ENGINE_SOURCES}
+target_include_directories(Core PUBLIC 
+    include
+    ${GLM_INCLUDE_DIRS}
 )
 
-# ─── Link Libraries ───────────────────────────────────────────────────────────
-target_link_libraries(CASTEngine PRIVATE glm::glm)
+# Physics Module
+add_library(Physics STATIC
+    src/physics/PhysicsWorld.cpp
+)
+target_include_directories(Physics PUBLIC include)
+target_link_libraries(Physics PUBLIC Core glm::glm)
 
-# ─── Include Paths ────────────────────────────────────────────────────────────
-target_include_directories(CASTEngine PRIVATE
-    ${CMAKE_SOURCE_DIR}/include
-    ${CMAKE_SOURCE_DIR}/src
+# Renderer Module (Vulkan)
+add_library(Renderer STATIC
+    src/renderer/VulkanRenderer.cpp
+)
+target_include_directories(Renderer PUBLIC include)
+target_link_libraries(Renderer PUBLIC Core)
+# Note: Vulkan finding logic will be added here
+
+# IO Module
+add_library(IO STATIC
+    src/io/IOHandler.cpp
+)
+target_include_directories(IO PUBLIC include)
+target_link_libraries(IO PUBLIC Core)
+
+# Audio Module
+add_library(Audio STATIC
+    src/audio/AudioSystem.cpp
+)
+target_include_directories(Audio PUBLIC include)
+target_link_libraries(Audio PUBLIC Core)
+
+# ─── Main Executable ──────────────────────────────────────────────────────────
+add_executable(CASTEngine
+    src/main.cpp
+)
+target_link_libraries(CASTEngine PRIVATE
+    Core
+    Renderer
+    Physics
+    IO
+    Audio
 )

@@ -1,24 +1,16 @@
-#include "engine/core/Engine.hpp"
-
-#include <cstdlib>
+#include "cast/core/Engine.hpp"
 #include <iostream>
 
-int main()
-{
-    std::cout << "==============================\n"
-              << "  CASTEngine  |  v0.1.0\n"
-              << "  Racing Simulation Engine\n"
-              << "==============================\n\n";
-
+int main() {
     cast::Engine engine;
 
     if (!engine.init()) {
-        std::cerr << "[FATAL] Engine initialisation failed. Aborting.\n";
-        return EXIT_FAILURE;
+        std::cerr << "Engine initialisation failed!\n";
+        return 1;
     }
 
     engine.run();
     engine.shutdown();
 
-    return EXIT_SUCCESS;
+    return 0;
 }
