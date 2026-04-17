@@ -6,7 +6,7 @@
 ### Core Architecture
 - **Microkernel Core:** The `Engine` class (in `src/core`) acts as the central controller, managing the lifetime and execution of modular subsystems.
 - **Decoupled Main Loop:** 
-  - **Simulation:** Fixed-step (`FIXED_STEP = 1.0 / 300.0`) for physics and vehicle dynamics.
+  - **Simulation:** Fixed-step (`FIXED_STEP = 1.0 / 1000.0`) for physics and vehicle dynamics.
   - **Rendering:** Variable-rate (`TARGET_FPS = 60`) with sub-step interpolation (`alpha`).
 - **Subsystems:** Currently defined as stubs in `include/engine/`:
   - `Physics`: Rigid bodies, tire models, collision detection.
@@ -46,6 +46,7 @@ cmake --build build
   - `SCREAMING_SNAKE_CASE` for constants (e.g., `FIXED_STEP`).
 - **Memory Management:** Prefer stack allocation or smart pointers (`std::unique_ptr`, `std::shared_ptr`). Avoid raw `new`/`delete`.
 - **Performance:** Prioritize cache-friendly Data-Oriented Design (DOD) for physics-critical systems. And do not use any virtual functions.
+- **Documentation:** Every file, class, and method must be thoroughly documented using Doxygen-style comments. Explain the "why" and "how" of the implementation, especially for performance-critical logic.
 
 ### Math Library
 - **GLM (OpenGL Mathematics):** Used for all 3D transformations, vectors, and quaternions.

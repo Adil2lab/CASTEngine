@@ -1,3 +1,8 @@
+/**
+ * @file IOHandler.cpp
+ * @brief Implementation of high-frequency input sampling.
+ */
+
 #include "cast/io/IOHandler.hpp"
 #include <iostream>
 
@@ -12,7 +17,11 @@ void IOHandler::step() {
 }
 
 void IOHandler::sampleDirectInput() {
-    // 1000Hz HID sampling logic
+    /**
+     * @section InputSampling
+     * Use DirectInput or raw HID calls to bypass Windows OS latency.
+     * Ensure the polling rate matches the 1000Hz physics loop.
+     */
 }
 
 } // namespace cast

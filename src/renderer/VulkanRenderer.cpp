@@ -1,3 +1,8 @@
+/**
+ * @file VulkanRenderer.cpp
+ * @brief Implementation of the Vulkan 1.4 renderer.
+ */
+
 #include "cast/renderer/VulkanRenderer.hpp"
 #include <iostream>
 
@@ -9,29 +14,37 @@ VulkanRenderer::VulkanRenderer() {
 }
 
 VulkanRenderer::~VulkanRenderer() {
-    // Cleanup Vulkan objects manually
+    // Explicitly destroy Vulkan objects in reverse creation order.
 }
 
 void VulkanRenderer::step() {
-    // Render the frame using Dynamic Rendering
+    // Coordinate with the kernel to receive RenderStateMessages.
     renderFrame();
 }
 
 void VulkanRenderer::initVulkan() {
-    // Select HD 620 physical device
-    // Create logical device with dynamic rendering extension enabled
+    /**
+     * @section DeviceSelection
+     * Prioritise the Intel HD 620 (Integrated GPU) for UMA performance.
+     * Ensure VK_KHR_dynamic_rendering is supported and enabled.
+     */
 }
 
 void VulkanRenderer::createSwapchain() {
-    // Manual swapchain creation
+    // Implement manual swapchain management to control latency and presentation.
 }
 
 void VulkanRenderer::createSyncPrimitives() {
-    // Fences and semaphores management
+    // Use fences for CPU-GPU synchronization and semaphores for GPU-GPU synchronization.
 }
 
 void VulkanRenderer::renderFrame() {
-    // Draw call submission using Vulkan 1.4 features
+    /**
+     * @section RenderingPath
+     * Forward+ rendering path implementation.
+     * Use baked lighting for track environments to save bandwidth.
+     * Leverage Vulkan 1.4 Dynamic Rendering to avoid RenderPass boilerplate.
+     */
 }
 
 } // namespace cast
